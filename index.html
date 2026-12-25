@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>VibeFlip — Beat-Synced Vibe Toggle</title>
+    <meta
+      name="description"
+      content="Flip any song mid-verse between Studio, Slowed + Reverb, Nightcore, Lo-Fi Rain, Acoustic, and Orchestral without losing the beat."
+    />
+    <meta property="og:title" content="VibeFlip — Beat-Synced Vibe Toggle" />
+    <meta
+      property="og:description"
+      content="One song. Instant mid-verse vibe flipping. Studio, Slowed + Reverb, Nightcore, Lo-Fi Rain, Acoustic, Orchestral."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-vibe="studio" data-mode="engine">
+    <div class="chassis">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Beat-synced vibe toggle</p>
+            <h1>VibeFlip</h1>
+          </div>
+        </div>
+        <p class="lede">
+          One song. Tap a vibe mid-verse and the music shifts on the exact same beat — no login, no lost place.
+        </p>
+      </header>
+
+      <section class="mode-switch" aria-label="Playback mode">
+        <h2>Choose a mode</h2>
+        <div class="mode-row">
+          <button type="button" id="mode-engine" class="mode-btn is-active">
+            <strong>Live Vibe Engine</strong>
+            <span>Showcase stems or drop any MP3 / WAV / M4A</span>
+          </button>
+          <button type="button" id="mode-yt" class="mode-btn">
+            <strong>YouTube Beat-Sync</strong>
+            <span>Flip real song versions without losing the verse</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="stage" aria-label="Visualizer and transport">
+        <div class="stage-head">
+          <h2>Now playing</h2>
+          <p id="status-line">Tap a showcase track, press play, then flip a vibe mid-bar.</p>
+        </div>
+        <div class="viz-wrap">
+          <canvas id="viz" width="720" height="720" aria-label="Live audio visualizer"></canvas>
+        </div>
+        <div class="now-meta">
+          <p id="now-title">Neon Afterglow</p>
+          <span id="now-sub">Synth-pop · A minor · 108 BPM</span>
+        </div>
+        <div class="transport">
+          <button type="button" id="play-btn" class="play-btn" aria-label="Play">
+            <span class="play-icon"></span>
+          </button>
+          <div class="scrub-block">
+            <label for="scrubber">Beat-phase scrubber</label>
+            <input id="scrubber" type="range" min="0" max="1000" value="0" />
+            <div class="times">
+              <span id="time-now">0:00</span>
+              <span id="time-end">0:00</span>
+            </div>
+          </div>
+          <button type="button" id="share-btn" class="share-btn">Share This Vibe Flip</button>
+        </div>
+      </section>
+
+      <section class="vibes" id="engine-vibes" aria-label="Vibe pills">
+        <h2>Flip the vibe</h2>
+        <p class="section-copy">Big thumb-friendly pills. On desktop, keys 1–6 flip instantly. Space plays or pauses.</p>
+        <div id="vibe-grid" class="vibe-grid"></div>
+      </section>
+
+      <section id="engine-panel" class="panel">
+        <h2>Showcase tracks</h2>
+        <p class="section-copy">
+          Three original multi-stem loops — drums, bass, keys, lead, acoustic pluck, and strings — rendered live in your browser.
+        </p>
+        <div id="track-list" class="track-list"></div>
+
+        <h2>Drop any song</h2>
+        <p class="section-copy">
+          Upload an MP3, WAV, or M4A from your phone or computer. Studio, Slowed + Reverb, Nightcore, Lo-Fi Rain, and 8D Club apply in real time.
+        </p>
+        <label id="dropzone" class="dropzone">
+          <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac" />
+          <strong>Drop or tap to upload audio</strong>
+          <span>Works on iPhone and desktop. Nothing is uploaded to a server.</span>
+        </label>
+      </section>
+
+      <section id="yt-panel" class="panel" hidden>
+        <h2>YouTube song presets</h2>
+        <p class="section-copy">
+          Official and live versions, lined up so you can flip mid-verse. If a video cannot embed, VibeFlip tells you and you can paste another URL.
+        </p>
+        <div id="preset-list" class="preset-list"></div>
+        <button type="button" id="load-yt" class="share-btn">Reload players</button>
+
+        <h2>Flip this song</h2>
+        <div id="yt-vibe-grid" class="vibe-grid"></div>
+        <p id="yt-status" class="section-copy">Players load when you open this mode. If YouTube shows “unavailable,” paste another embeddable URL below.</p>
+        <div id="yt-stage" class="yt-stage" aria-label="YouTube players"></div>
+
+        <h2>Beat Sync Nudge</h2>
+        <p class="section-copy">If two versions start on different intros, nudge each one by ±0.1s until the downbeats lock.</p>
+        <div id="nudge-list" class="nudge-list"></div>
+
+        <h2>Build Your Own Flip</h2>
+        <p class="section-copy">Paste 2–4 YouTube URLs or IDs: Studio, Acoustic, Slowed + Reverb, Orchestral / Piano.</p>
+        <form id="custom-form" class="custom-form">
+          <label>Studio URL or ID <input id="yt-url-1" type="text" placeholder="https://youtu.be/…" /></label>
+          <label>Acoustic URL or ID <input id="yt-url-2" type="text" placeholder="https://youtu.be/…" /></label>
+          <label>Slowed + Reverb URL or ID <input id="yt-url-3" type="text" placeholder="optional" /></label>
+          <label>Orchestral / Piano URL or ID <input id="yt-url-4" type="text" placeholder="optional" /></label>
+          <button type="submit" class="share-btn">Load custom flip</button>
+        </form>
+      </section>
+
+      <footer class="foot">
+        <p>VibeFlip runs entirely in the browser. GitHub Pages static build. No Spotify login wall.</p>
+      </footer>
+    </div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
